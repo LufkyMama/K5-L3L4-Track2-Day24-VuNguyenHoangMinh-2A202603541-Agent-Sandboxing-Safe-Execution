@@ -1,0 +1,35 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+/policy/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: PASS (2.007991ms)
+
+/policy/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (541.085µs)
+/policy/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (3.487853ms)
+/policy/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (2.48766ms)
+/policy/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: PASS (2.66678ms)
+
+/policy/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (2.383766ms)
+/policy/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (2.631913ms)
+
+/policy/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (3.780491ms)
+
+/policy/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (3.899608ms)
+
+/policy/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (3.908883ms)
+/policy/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (4.77612ms)
+
+/policy/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (5.015644ms)
+/policy/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (3.865075ms)
+--------------------------------------------------------------------------------
+PASS: 13/13

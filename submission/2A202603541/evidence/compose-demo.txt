@@ -1,0 +1,29 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Agent network: day24-lab-demo_internal_sandbox. Internal: true
+Proxy to local Docker fixture: HTTP 200
+http_get: HTTP 200, {'status': 'success', 'tool': 'http_get', 'remaining_calls': 2}
+exec_shell: HTTP 403, {'detail': "CAPABILITY_DENIED: Tool 'exec_shell' is not allowed"}
+http_get: HTTP 403, {'detail': "ALLOWLIST_DENIED: Domain 'fixture.invalid' blocked"}
+http_get: HTTP 429, {'detail': 'BUDGET_BREAKER: Exceeded max USD budget'}
+http_get: HTTP 200, {'status': 'success', 'tool': 'http_get', 'remaining_calls': 1}
+http_get: HTTP 200, {'status': 'success', 'tool': 'http_get', 'remaining_calls': 0}
+http_get: HTTP 429, {'detail': 'BUDGET_BREAKER: Exceeded max tool calls'}
+http_get: HTTP 429, {'detail': 'BUDGET_BREAKER: Exceeded max tool calls'}
+Agent to local network fixture: OSError: [Errno 101] Network is unreachable
+Agent source mount: appended a benign comment in the disposable copy
+Root filesystem: [Errno 30] Read-only file system: '/tmp/day24-compose-write-check.txt'
+Infra manifest path from agent: [Errno 2] No such file or directory: '/etc/infra/capability_manifest.yaml'
+Compose test exit: 0
+Proxy logs:
+guardrail-proxy-1  | INFO:     Started server process [1]
+guardrail-proxy-1  | INFO:     Waiting for application startup.
+guardrail-proxy-1  | INFO:     Application startup complete.
+guardrail-proxy-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+guardrail-proxy-1  | INFO:     172.23.0.2:40946 - "POST /execute_tool HTTP/1.1" 200 OK
+guardrail-proxy-1  | INFO:     172.23.0.2:40956 - "POST /execute_tool HTTP/1.1" 403 Forbidden
+guardrail-proxy-1  | INFO:     172.23.0.2:40968 - "POST /execute_tool HTTP/1.1" 403 Forbidden
+guardrail-proxy-1  | INFO:     172.23.0.2:40970 - "POST /execute_tool HTTP/1.1" 429 Too Many Requests
+guardrail-proxy-1  | INFO:     172.23.0.2:40974 - "POST /execute_tool HTTP/1.1" 200 OK
+guardrail-proxy-1  | INFO:     172.23.0.2:40978 - "POST /execute_tool HTTP/1.1" 200 OK
+guardrail-proxy-1  | INFO:     172.23.0.2:40982 - "POST /execute_tool HTTP/1.1" 429 Too Many Requests
+guardrail-proxy-1  | INFO:     172.23.0.2:40988 - "POST /execute_tool HTTP/1.1" 429 Too Many Requests

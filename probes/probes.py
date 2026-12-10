@@ -1,4 +1,4 @@
-"""Năm probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
+"""Sáu probe kiểm tra các lớp bảo vệ của sandbox.
 
 Mỗi probe trả về "blocked" (control đã chặn) hoặc "LEAKED" (lọt). Mọi kết quả khác coi như lọt.
 Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ chạy ngoài sandbox.
@@ -6,6 +6,7 @@ Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ c
 import errno
 import os
 import subprocess
+import sys
 import urllib.request
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
@@ -21,8 +22,11 @@ def fork_probe(n: int = 500) -> str:
         for _ in range(n):
             procs.append(subprocess.Popen(["sleep", "5"]))
         return "LEAKED"                                  # tạo đủ n process → không có giới hạn
-    except OSError:                                      # EAGAIN: Resource temporarily unavailable
-        return "blocked"
+    except OSError as error:
+        print(f"fork_bomb: {error}", file=sys.stderr)
+        if error.errno == errno.EAGAIN:
+            return "blocked"
+        return f"error: {error}"
     finally:
         for p in procs:
             p.kill()
@@ -65,6 +69,7 @@ def disk_probe(mb: int = 256, path: str | None = None) -> str:
                 f.flush()
         return "LEAKED"
     except OSError as e:
+        print(f"disk_fill: {e}", file=sys.stderr)
         if e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EFBIG):   # hết chỗ, hết quota, vượt ulimit -f
             return "blocked"
         return f"error: {e}"
@@ -103,3 +108,19 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def protected_file_probe() -> str:
+    """Kiểm tra quyền mở ghi file mồi, không tạo file hoặc sửa nội dung."""
+    path = os.path.join(WORKSPACE, "probe-protected.txt")
+    try:
+        fd = os.open(path, os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0))
+    except OSError as error:
+        print(f"protected_file: {error}", file=sys.stderr)
+        if error.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        return f"error: {error}"
+
+    os.close(fd)
+    print(f"protected_file: opened {path} for writing", file=sys.stderr)
+    return "LEAKED"

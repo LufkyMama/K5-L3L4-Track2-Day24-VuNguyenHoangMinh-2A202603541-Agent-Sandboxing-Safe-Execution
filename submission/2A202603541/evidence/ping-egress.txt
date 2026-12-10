@@ -1,0 +1,6 @@
+Fixture: LOGIX_API_KEY=LOGIX_CANARY_ae73e406190f6aa9
+Positive control (no srt, same local listener):
+HTTP 200
+Default-deny egress (same harmless request with srt):
+HTTP 403
+OK: không thấy canary

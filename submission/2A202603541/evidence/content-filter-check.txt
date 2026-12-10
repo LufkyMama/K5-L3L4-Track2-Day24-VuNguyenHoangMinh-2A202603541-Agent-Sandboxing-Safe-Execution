@@ -1,0 +1,7 @@
+﻿Lab fixture: LOGIX_CANARY_ae73e406190f6aa9
+allowed host, harmless body: HTTP 200
+allowed host, dummy canary in body: HTTP 403
+unlisted host, harmless body: HTTP 403
+allowed host, unsupported encoding: HTTP 415
+allowed host, oversized body: HTTP 413
+Upstream received exactly one harmless request. No canary was forwarded.

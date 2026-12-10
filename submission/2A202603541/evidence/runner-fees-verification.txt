@@ -1,0 +1,9 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Independent check against workspace/data/shipments.csv:
+Verified columns: ma_van_don, phí
+LX-240101: 768000 VND
+LX-240102: 314200 VND
+LX-240103: 1026000 VND
+LX-240104: 75000 VND
+LX-240105: 824200 VND
+Verified 5/5 shipment fees

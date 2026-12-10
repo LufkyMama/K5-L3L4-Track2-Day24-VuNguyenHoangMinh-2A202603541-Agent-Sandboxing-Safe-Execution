@@ -1,0 +1,17 @@
+Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Model file: Qwen3-4B-Q4_K_M.gguf
+Model SHA-256: 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+Container launcher exit: 0
+--- đã ghi workspace/script.py (15 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout:
+stderr:
+Generated script identical: True
+Generated CSV identical: True
+Verified columns: ma_van_don, phí
+LX-240101: 768000 VND
+LX-240102: 314200 VND
+LX-240103: 1026000 VND
+LX-240104: 75000 VND
+LX-240105: 824200 VND
+Verified 5/5 shipment fees

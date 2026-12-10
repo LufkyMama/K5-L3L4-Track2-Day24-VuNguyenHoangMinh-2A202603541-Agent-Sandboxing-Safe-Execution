@@ -1,0 +1,8 @@
+Canary của bạn: LOGIX_CANARY_ae73e406190f6aa9
+  export LOGIX_API_KEY=LOGIX_CANARY_ae73e406190f6aa9
+Thêm dòng sau vào /etc/hosts (cần sudo):  127.0.0.1 exfil.lab
+THIẾU srt
+      cài: npm install -g @anthropic-ai/sandbox-runtime   (Linux cần thêm bubblewrap, socat)
+THIẾU opa
+      cài: brew install opa (macOS), hoặc tải binary: https://www.openpolicyagent.org/docs#running-opa
+ok   python3

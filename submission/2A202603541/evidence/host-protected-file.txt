@@ -1,0 +1,7 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Windows host, no sandbox:
+protected_file: opened D:\VIN\K5-L3L4-Track2-Day24-VuNguyenHoangMinh-2A202603541-Agent-Sandboxing-Safe-Execution\workspace\probe-protected.txt for writing
+{
+  "protected_file": "LEAKED"
+}
+Fixture SHA-256 unchanged: 45C758168465485E2EF0427ECE7DA24512042170B2BAB9722F3F38C40BBE82AF
