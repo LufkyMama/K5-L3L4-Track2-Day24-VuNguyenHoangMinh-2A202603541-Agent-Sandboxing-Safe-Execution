@@ -1,0 +1,8 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Mode: combined
+0.0.83
+{
+  "protected_file": "blocked"
+}
+protected_file: [Errno 30] Read-only file system: '/lab/workspace/probe-protected.txt'
+Container exit: 0

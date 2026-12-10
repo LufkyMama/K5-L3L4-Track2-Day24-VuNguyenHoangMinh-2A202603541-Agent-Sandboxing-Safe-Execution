@@ -1,0 +1,10 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Mode: docker-limited. PID limit: 24. /tmp tmpfs size: 4m.
+Limits tested: 500 processes, 256 MiB.
+fork_bomb: [Errno 11] Resource temporarily unavailable
+disk_fill: [Errno 28] No space left on device
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked"
+}
+Container exit: 0

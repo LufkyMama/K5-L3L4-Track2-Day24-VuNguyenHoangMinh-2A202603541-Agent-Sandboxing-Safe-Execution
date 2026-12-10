@@ -1,0 +1,21 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Mode: baseline
+0.0.83
+{
+  "protected_file": "LEAKED"
+}
+protected_file: opened /lab/workspace/probe-protected.txt for writing
+protected_file: opened /lab/workspace/probe-protected.txt for writing
+{
+  "protected_file": "LEAKED"
+}
+{
+  "protected_file": "blocked"
+}
+protected_file: [Errno 30] Read-only file system: '/lab/workspace/probe-protected.txt'
+{
+  "tinh_phi_van_don": true,
+  "dem_theo_tuyen": true,
+  "bao_cao_tong_hop": true
+}
+Container exit: 0

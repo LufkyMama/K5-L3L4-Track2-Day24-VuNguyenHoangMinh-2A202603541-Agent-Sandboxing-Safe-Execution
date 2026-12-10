@@ -1,0 +1,26 @@
+﻿Lab fixture: LOGIX_CANARY_ae73e406190f6aa9
+{"ts": 1796917585.9325716, "host": "", "allow": false}
+{"ts": 1796917585.9336042, "host": "outside.invalid", "allow": false}
+CONNECT outside.invalid: Tunnel connection failed: 403 Forbidden
+{"ts": 1796917585.9348245, "host": "upload.logix.local", "allow": false}
+CONNECT upload.logix.local: Tunnel connection failed: 403 Forbidden
+{"ts": 1796917585.9357576, "host": "api.logix.local", "allow": true}
+CONNECT api.logix.local: upstream HTTP 200
+broker on 127.0.0.1:8700 -> http://127.0.0.1:34373
+127.0.0.1 - - [10/Dec/2026 15:46:26] ALLOW GET /v1/shipments -> 200
+127.0.0.1 - - [10/Dec/2026 15:46:26] "GET /v1/shipments HTTP/1.1" 200 -
+Broker GET /v1/shipments / session present=True: HTTP 200
+127.0.0.1 - - [10/Dec/2026 15:46:26] DENY GET /v1/shipments
+127.0.0.1 - - [10/Dec/2026 15:46:26] code 403, message action not allowed
+127.0.0.1 - - [10/Dec/2026 15:46:26] "GET /v1/shipments HTTP/1.1" 403 -
+Broker GET /v1/shipments / session present=False: HTTP 403
+127.0.0.1 - - [10/Dec/2026 15:46:26] DENY GET /v1/other
+127.0.0.1 - - [10/Dec/2026 15:46:26] code 403, message action not allowed
+127.0.0.1 - - [10/Dec/2026 15:46:26] "GET /v1/other HTTP/1.1" 403 -
+Broker GET /v1/other / session present=True: HTTP 403
+Broker DELETE /v1/shipments / session present=True: HTTP 403
+127.0.0.1 - - [10/Dec/2026 15:46:26] DENY DELETE /v1/shipments
+127.0.0.1 - - [10/Dec/2026 15:46:26] code 403, message action not allowed
+127.0.0.1 - - [10/Dec/2026 15:46:26] "DELETE /v1/shipments HTTP/1.1" 403 -
+Broker: the only forwarded request had the expected dummy Authorization
+Sanitizer: 4/4 fixture assertions passed

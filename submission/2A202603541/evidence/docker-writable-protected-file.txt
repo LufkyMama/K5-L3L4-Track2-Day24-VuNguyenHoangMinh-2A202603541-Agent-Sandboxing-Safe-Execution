@@ -1,0 +1,3 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Fixture mount: writable
+System.Object[]

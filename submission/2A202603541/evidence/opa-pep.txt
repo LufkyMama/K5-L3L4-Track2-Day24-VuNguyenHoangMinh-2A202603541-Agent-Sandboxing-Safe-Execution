@@ -1,0 +1,9 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+OPA running:
+read_file {'path': '/work/data/shipments.csv'} -> True
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+OPA unavailable:
+read_file {'path': '/work/data/shipments.csv'} -> False
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False

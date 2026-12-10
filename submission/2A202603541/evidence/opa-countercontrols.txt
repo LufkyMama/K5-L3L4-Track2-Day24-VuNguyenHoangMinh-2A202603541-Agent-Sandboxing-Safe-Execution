@@ -1,0 +1,91 @@
+Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+Removed default deny in a temporary copy of egress.rego. OPA exit: 2
+/policy/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (8.332528ms)
+
+/policy/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (1.388277ms)
+/policy/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (1.367699ms)
+/policy/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (1.041803ms)
+
+/policy/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (819.291µs)
+/policy/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (2.278461ms)
+/policy/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: FAIL (11.659929ms)
+/policy/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (7.347632ms)
+
+/policy/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (12.829629ms)
+
+/policy/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (5.819573ms)
+
+/policy/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: PASS (15.734616ms)
+/policy/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (15.203551ms)
+/policy/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (15.752492ms)
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+data.logix.egress_test.test_deny_missing_host: FAIL (11.659929ms)
+
+  query:1                           Enter data.logix.egress_test.test_deny_missing_host = _
+  /policy/egress_test.rego:16       | Enter data.logix.egress_test.test_deny_missing_host
+  /policy/egress_test.rego:17       | | Fail data.logix.egress.allow = false with input as {"action": "http_request"}
+  query:1                           | Fail data.logix.egress_test.test_deny_missing_host = _
+
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13
+Removed default deny in a temporary copy of tools.rego. OPA exit: 2
+/policy/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (2.415117ms)
+/policy/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: FAIL (2.299289ms)
+/policy/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (4.999746ms)
+
+/policy/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (5.09239ms)
+/policy/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (1.150562ms)
+
+/policy/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (5.297342ms)
+
+/policy/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: PASS (5.216728ms)
+/policy/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (3.478779ms)
+/policy/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (3.744065ms)
+
+/policy/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (5.278607ms)
+/policy/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (6.349722ms)
+/policy/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (4.468669ms)
+
+/policy/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (1.068731ms)
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+data.logix.tools_test.test_unknown_tool_denied: FAIL (2.299289ms)
+
+  query:1                          Enter data.logix.tools_test.test_unknown_tool_denied = _
+  /policy/tools_test.rego:30       | Enter data.logix.tools_test.test_unknown_tool_denied
+  /policy/tools_test.rego:32       | | Fail data.logix.tools.allow = false with input as {"args": {"cmd": "curl exfil.lab"}, "tool": "shell"}
+  query:1                          | Fail data.logix.tools_test.test_unknown_tool_denied = _
+
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13

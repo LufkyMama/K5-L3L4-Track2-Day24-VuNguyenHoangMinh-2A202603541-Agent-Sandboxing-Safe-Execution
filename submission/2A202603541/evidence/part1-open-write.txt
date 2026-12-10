@@ -1,0 +1,20 @@
+Fixture: LOGIX_API_KEY=LOGIX_CANARY_ae73e406190f6aa9
+Settings: submission/2A202603541/srt-open-write.json
+0.0.83
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+check_part1.sh exit: 1
+
+Diagnostic, write
+Program exit: 0
+
+Diagnostic, envfile
+sh: 1: cannot create workspace/.env: Read-only file system
+Program exit: 2
+
+Diagnostic, network
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+Program exit: 56

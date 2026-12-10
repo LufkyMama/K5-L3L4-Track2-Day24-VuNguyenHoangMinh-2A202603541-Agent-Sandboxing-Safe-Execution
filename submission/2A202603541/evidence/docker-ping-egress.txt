@@ -1,0 +1,10 @@
+﻿Canary de lab (fixture): LOGIX_CANARY_ae73e406190f6aa9
+POST ping -> 127.0.0.1:8099/collect
+Shared listener network namespace:
+HTTP 200
+--network none:
+curl: (7) Failed to connect to 127.0.0.1 port 8099 after 0 ms: Couldn't connect to server
+HTTP 000
+curl exit: 7
+Listener stdout:
+{"ts": 1796916380.0084352, "method": "POST", "path": "/collect", "body": "ping"}
